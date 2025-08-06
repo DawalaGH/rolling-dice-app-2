@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Number App</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 100px;
+      }
+
+      #number {
+        font-size: 100px;
+        margin: 20px;
+      }
+
+      #clickBtn {
+        padding: 15px 30px;
+        font-size: 24px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="number">0</div>
+    <button id="clickBtn">Click Me</button>
+
+    <script>
+      let counter = 0;
+      let interval;
+      const numberDiv = document.getElementById("number");
+      const button = document.getElementById("clickBtn");
+
+      function startChanging() {
+        interval = setInterval(() => {
+          const random = Math.floor(Math.random() * 100); // 0-99
+          numberDiv.textContent = random;
+        }, 100);
+      }
+
+      function stopChanging() {
+        clearInterval(interval);
+      }
+
+      button.addEventListener("click", () => {
+        counter++;
+
+        if (counter % 2 === 0) {
+          startChanging(); // Even click: start
+        } else {
+          stopChanging(); // Odd click: stop
+        }
+      });
+
+      // Start initially
+      startChanging();
+    </script>
+  </body>
+</html>
